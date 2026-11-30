@@ -1,0 +1,20 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - bridge
+    restart: unless-stopped
+
+  bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile.bridge
+    environment:
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - TTS_DAILY_CHAR_CAP=${TTS_DAILY_CHAR_CAP:-20000}
+      - TTS_RATE_LIMIT_PER_MIN=${TTS_RATE_LIMIT_PER_MIN:-60}
+      - SARVAM_BRIDGE_HOST=0.0.0.0
+      - SARVAM_BRIDGE_PORT=8787
+    restart: unless-stopped
