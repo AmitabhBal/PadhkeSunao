@@ -1,3 +1,4 @@
+
 services:
   web:
     build: .
@@ -18,3 +19,11 @@ services:
       - SARVAM_BRIDGE_HOST=0.0.0.0
       - SARVAM_BRIDGE_PORT=8787
     restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: padhkesunao-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
