@@ -1,0 +1,18 @@
+FROM python:3.12-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir sarvamai httpx pydantic
+
+COPY scripts ./scripts
+COPY content/strings.json ./content/strings.json
+
+ENV SARVAM_BRIDGE_HOST=0.0.0.0
+ENV SARVAM_BRIDGE_PORT=8787
+
+EXPOSE 8787
+CMD ["python3", "scripts/sarvam_server.py"]
