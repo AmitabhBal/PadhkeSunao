@@ -2,6 +2,19 @@
 
 Voice-first explainer prototype (React + Vite) helping citizens review loan and land mutation forms clause by clause in **Hindi, Telugu, Marathi, or Bengali** before signing or thumbprinting, and handing an English consent summary to the officer.
 
+## How to Demo (For Judges)
+
+You can experience the complete end-to-end citizen-to-officer flow in **under a minute** using the built-in guided demo — **no API keys or setup needed**:
+
+1. **Open the app** (via the live link or `http://localhost:8080`).
+2. **Tap the Settings (`⚙`) icon** in the top-right corner of the navigation bar.
+3. **Click the `Demo mode` button.**
+4. **Watch the full walkthrough unfold automatically:**
+   - **Form Walkthrough:** The guide reads the **Farm Equipment Loan** form clause by clause in Hindi using pre-rendered Sarvam Bulbul audio while updating the 5-stone progress trail.
+   - **Citizen Doubt & Answer:** On Clause 3 (the risky 18% penalty clause), the demo simulates the citizen asking a voice question (*"देर से किस्त देने पर कितना जुर्माना लगेगा?"*), retrieves the grounded answer from the form, reads it aloud, and marks that clause **Amber** (needs clarification).
+   - **Summary & Officer Handoff:** After completing all 5 clauses, it reads the final citizen consent summary and automatically opens the plain, high-contrast **Officer View** showing every Green/Amber/Red decision and recorded doubt in English.
+5. Tap **Stop** at any time to return to interactive mode and try selecting any of the 4 languages (`हिंदी`, `తెలుగు`, `मराठी`, `বাংলা`), testing voice commands/questions, or tapping **Switch to Officer View** manually.
+
 ## Two Operating Modes
 
 ### 1. No-Key Mode (Default / Zero-Key Startup)
